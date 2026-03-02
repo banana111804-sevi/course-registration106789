@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World 2026 研討會報名</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #64748b;
+            --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            --card-bg: #ffffff;
+            --ai-accent: #8b5cf6;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--bg-gradient);
+            color: #1e293b;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 700px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 { font-size: 1rem; font-weight: 300; opacity: 0.9; margin-bottom: 8px; }
+        .header h2 { font-size: 1.6rem; font-weight: 700; }
+
+        .content { padding: 30px; }
+
+        .info-section {
+            background: #f1f5f9;
+            border-left: 5px solid var(--primary-color);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 25px;
+        }
+
+        .ai-tools {
+            background: #f5f3ff;
+            border: 1px dashed var(--ai-accent);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .ai-btn {
+            background: var(--ai-accent);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .ai-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; font-weight: 500; margin-bottom: 8px; }
+        .required::after { content: " *"; color: #ef4444; }
+
+        input, select, textarea {
+            width: 100%; padding: 12px; border: 1px solid #cbd5e1;
+            border-radius: 8px; font-family: inherit;
+        }
+
+        .submit-btn {
+            width: 100%; padding: 16px; background: var(--primary-color);
+            color: white; border: none; border-radius: 8px;
+            font-size: 1.1rem; font-weight: 700; cursor: pointer; transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: #1d4ed8; }
+
+        .footer {
+            background: #f8fafc; padding: 20px; text-align: center;
+            font-size: 0.8rem; color: var(--secondary-color); border-top: 1px solid #e2e8f0;
+        }
+
+        #loading-overlay {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.85); z-index: 2000;
+            justify-content: center; align-items: center; flex-direction: column;
+        }
+
+        .spinner {
+            width: 40px; height: 40px; border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color); border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <div id="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loading-text" style="margin-top: 15px; color: var(--primary-color);">正在處理中...</p>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <h1>敏捷思維導入教學行政</h1>
+            <h2>Hello World 2026 實務研討會</h2>
+        </header>
+
+        <div class="content">
+            <div class="ai-tools">
+                <p style="font-size: 0.85rem; font-weight: 700; color: var(--ai-accent); margin-bottom: 8px;">✨ AI 報名助手</p>
+                <button type="button" class="ai-btn" onclick="generateAgileSummary()">✨ 生成一分鐘敏捷精華 (依職稱)</button>
+                <div id="summary-result" style="font-size: 0.85rem; color: #5b21b6; display:none; background:white; padding:12px; border-radius:8px; margin-top:10px; border: 1px solid #ddd6fe;"></div>
+            </div>
+
+            <section class="info-section">
+                <strong>時間：</strong>2026/03/02 (一) 14:00 - 17:00<br>
+                <strong>地點：</strong>第五醫療大樓 5F 552 會議室
+            </section>
+
+            <form id="regForm">
+                <div class="form-group">
+                    <label class="required">姓名</label>
+                    <input type="text" name="userName" required>
+                </div>
+                <div class="form-group">
+                    <label class="required">電子郵件 (Email)</label>
+                    <input type="email" name="userEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="required">職稱</label>
+                    <select name="userTitle" id="userTitle" required>
+                        <option value="" disabled selected>-- 請選擇 --</option>
+                        <option value="醫師">醫師</option>
+                        <option value="護理師">護理師</option>
+                        <option value="醫事人員">醫事人員</option>
+                        <option value="行政人員">行政人員</option>
+                        <option value="其他">其他</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>是否需要點心？</label>
+                    <div style="display:flex; gap:20px;">
+                        <label style="cursor:pointer;"><input type="radio" name="refresh" value="是" checked> 是</label>
+                        <label style="cursor:pointer;"><input type="radio" name="refresh" value="否"> 否</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>會前提問</label>
+                    <div style="position: relative;">
+                        <textarea name="questions" id="questions" rows="3" placeholder="您感興趣的部分？"></textarea>
+                        <button type="button" class="ai-btn" style="position:absolute; bottom:10px; right:10px; font-size:0.75rem;" onclick="optimizeQuestion()">✨ 優化提問</button>
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn" id="submitBtn">提交報名表</button>
+            </form>
+        </div>
+
+        <footer class="footer">
+            <p>主辦單位：教學部 ｜ 聯絡人：何盈秋 (分機 267521)</p>
+        </footer>
+    </div>
+
+    <script>
+        const apiKey = ""; 
+        const scriptUrl = "https://script.google.com/macros/s/AKfycbzcU4xanVMmDUfbGxDX6EHBM9hWmt0ny8ZOAxwoMHRMwtsAwmpS4T-Nn43SLc019-df/exec";
+
+        async function callGemini(prompt) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            showLoading("✨ AI 正在思考中...");
+            try {
+                const response = await fetch(url, { method: 'POST', body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }) });
+                const data = await response.json();
+                hideLoading();
+                return data.candidates[0].content.parts[0].text;
+            } catch (err) {
+                hideLoading();
+                return null;
+            }
+        }
+
+        async function generateAgileSummary() {
+            const title = document.getElementById('userTitle').value || "醫療人員";
+            const result = await callGemini(`你是敏捷專家，為「${title}」寫一段100字敏捷精華。`);
+            if (result) {
+                const box = document.getElementById('summary-result');
+                box.innerText = result; box.style.display = 'block';
+            }
+        }
+
+        async function optimizeQuestion() {
+            const result = await callGemini(`優化這段提問：「${document.getElementById('questions').value}」`);
+            if (result) document.getElementById('questions').value = result;
+        }
+
+        document.getElementById('regForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            showLoading("正在提交報名資料...");
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+
+            try {
+                await fetch(scriptUrl, { method: 'POST', body: new FormData(this), mode: 'no-cors' });
+                setTimeout(() => {
+                    hideLoading();
+                    alert('報名成功！我們屆時見。');
+                    this.reset();
+                    btn.disabled = false;
+                    document.getElementById('summary-result').style.display = 'none';
+                }, 1000);
+            } catch (error) {
+                hideLoading();
+                alert('提交失敗，請檢查網路連線。');
+                btn.disabled = false;
+            }
+        });
+
+        function showLoading(text) {
+            document.getElementById('loading-text').innerText = text;
+            document.getElementById('loading-overlay').style.display = 'flex';
+        }
+
+        function hideLoading() {
+            document.getElementById('loading-overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
